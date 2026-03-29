@@ -136,7 +136,7 @@ def print_header(db, since_ts, config):
 
 def print_ram_section(db, since_ts):
     rows = db.execute(
-        "SELECT ram_used_mb, ram_pct, swap_used_mb, swap_pct, ts FROM system_samples WHERE ts >= ? ORDER BY ts",
+        "SELECT ram_used_mb, ram_pct, swap_used_mb, swap_pct, zombie_count, ts FROM system_samples WHERE ts >= ? ORDER BY ts",
         (since_ts,),
     ).fetchall()
 
